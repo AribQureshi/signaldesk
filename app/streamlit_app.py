@@ -402,8 +402,13 @@ with bt_tab:
         "mean_lead_months": "Avg lead (months)", "rmse": "Forecast error", "naive_rmse": "Naive error",
         "rmse_vs_naive": "Error vs naive", "n": "Decisions",
     }
-    full = full[[c for c in cols if c in full.columns]].astype(float).rename(columns=cols)
-    st.dataframe(full.style.format("{:.2f}", na_rep="–"), width="stretch")
+    full = full[[c for c in cols if c in full.columns]].astype(float)
+    whole = {"episodes_caught", "episodes_total", "n"}
+    shown = pd.DataFrame({
+        cols[c]: full[c].map(lambda v, c=c: "–" if pd.isna(v) else (f"{v:.0f}" if c in whole else f"{v:.2f}"))
+        for c in full.columns
+    }, index=full.index)
+    st.dataframe(shown, width="stretch")
 
 with brief_tab:
     reports = sorted(config.REPORTS_DIR.glob("brief_*.html"))

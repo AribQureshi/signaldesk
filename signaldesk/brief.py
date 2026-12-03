@@ -48,7 +48,12 @@ def render(live: dict, db_path: Path | None = None) -> str:
         drivers = _drivers(conn, live["as_of"]) if live else []
 
     if live:
-        state = "weakening" if live["warning"] else "holding up"
+        if live["warning"]:
+            state = "weakening"
+        elif live["cdi"] < live["threshold"]:
+            state = "on watch: one month under the slowdown threshold"
+        else:
+            state = "holding up"
         headline = f"Consumer demand is {state} (CDI {live['cdi']:+.2f}, previous month {live['cdi_prev']:+.2f})."
         call = (
             f"The CDI rule {'is' if live['warning'] else 'is not'} signalling a slowdown in industrial growth "
@@ -75,11 +80,6 @@ def render(live: dict, db_path: Path | None = None) -> str:
     driver_rows = "".join(
         f"<tr><td>{html.escape(n)}</td><td class='{'neg' if v < 0 else 'pos'}'>{v:+.2f}</td></tr>" for n, v in drivers
     )
-    implication = (
-        "Investment implication: favour defensives over consumer discretionary until the CDI turns back up."
-        if live and live["warning"]
-        else "Investment implication: no slowdown signal; consumer-facing sectors are not flagged."
-    )
 
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>SignalDesk brief {live.get('as_of', '')}</title>
@@ -97,7 +97,6 @@ td,th{{border-bottom:1px solid #e3e6ea;padding:6px 8px;text-align:left}} th{{fon
 <table><tr><th>Component (latest month known)</th><th>Signed z-score</th></tr>{driver_rows}</table>
 <h2>Watch next month</h2>
 <p>Whether the weakest components recover, and the next IIP release, which confirms or rejects this call.</p>
-<p>{implication}</p>
 <h2>Track record (walk-forward, COVID months excluded)</h2>
 <table><tr><th>Model</th><th>Hit rate</th><th>False alarms</th><th>Balanced acc.</th><th>Slowdowns caught</th><th>Avg lead (months)</th></tr>{rows}</table>
 <p class="muted">Every number above uses only data that had been published by each decision date. Not investment advice.</p>

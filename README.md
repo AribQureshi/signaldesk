@@ -9,6 +9,8 @@ asks one question each month:
 
 > Will industrial growth three months from now be below its recent norm?
 
+![SignalDesk dashboard: demand outlook and the index against industrial growth](docs/screenshots/hero.png)
+
 ## Results
 
 **CDI built from CPI, Google Trends, Vahan vehicle registrations and RBI non-food bank credit.**
@@ -45,6 +47,29 @@ between October and November made monthly vehicle growth noisy. Version 2 uses r
 Honest read: the fix makes the CDI rule work (it now catches every slowdown, on average 5.3 months before it starts), but it only
 ties the naive baseline because of its false alarms, and it costs the regression some accuracy. The sample is small
 (3 episodes), so none of this is conclusive. Full metrics: `results/metrics_v1_standard_z.csv`, `results/metrics_v2_robust_z.csv`, `results/metrics_v3_with_credit.csv` (v2 + credit, current).
+
+## Dashboard tour
+
+**What is moving the index, and how every model scored in the walk-forward test**
+
+![Index drivers and model track record](docs/screenshots/drivers-track-record.png)
+
+**Backtest detail:** month by month, when each model warned and when a slowdown actually followed
+
+![Backtest detail tab](docs/screenshots/tab-backtest-detail.png)
+
+**Indicators:** each input's history, and how far ahead the index correlates with industry
+
+![Indicators tab](docs/screenshots/tab-indicators.png)
+
+<details>
+<summary>Monthly brief and method page</summary>
+
+![Monthly brief tab](docs/screenshots/tab-monthly-brief.png)
+
+![How it works tab](docs/screenshots/tab-how-it-works.png)
+
+</details>
 
 ## How it works
 
