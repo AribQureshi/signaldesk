@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+node_modules/
+
+# Generated: rebuild with `signaldesk all`
+data/signaldesk.db
+reports/*.html
+
+# Manual downloads in data/manual/ ARE committed: public data, so anyone can reproduce the results
